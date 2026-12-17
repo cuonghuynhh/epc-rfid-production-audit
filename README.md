@@ -1,6 +1,8 @@
 # EPC RFID Production Audit & Test Plan
 
-Báo cáo đánh giá kỹ thuật, phân tích cấu hình/kiến trúc module của ứng dụng **EPC** (`epc.api` + `epc-app`), nguyên nhân lỗi quét EPC trong vận hành thực tế, đề xuất cấu hình cho môi trường Production và kịch bản thử nghiệm đối chứng A/B.
+> **Đã đồng bộ mã nguồn mới nhất**: `epc-app` nhánh **`development`** commit **`8a179f5`** (PR `#156` `RFID-845/feature/improve_scan_epc`) và `epc.api` (`main` `f1343113` / đối chiếu `origin/development` `5f4e47f1`).
+
+Báo cáo đánh giá kỹ thuật, phân tích cấu hình/kiến trúc module của ứng dụng **EPC** (`epc.api` + `epc-app`), đối chiếu những hạng mục PR `#156` **đã xử lý** với các nguyên nhân gốc RF **vẫn còn mở**, đề xuất cấu hình cho môi trường Production và kịch bản thử nghiệm đối chứng A/B.
 
 ## Danh mục tài liệu
 

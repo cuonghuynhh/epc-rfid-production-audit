@@ -124,3 +124,20 @@ Inspection via `ls -lh`, `shasum -a 256`, `unzip -l`, and Python `zipfile` read-
 | `git -C /Users/gryffindor/Desktop/antigra_conversation/dashboard_hmk/epc.api diff --stat` | `0` | *(empty — 0 modified files)* |
 | `git -C /Users/gryffindor/Desktop/antigra_conversation/dashboard_hmk/epc-app status -sb` | `0` | `## main...origin/main` / `?? .codegraph/` |
 | `git -C /Users/gryffindor/Desktop/antigra_conversation/dashboard_hmk/epc-app diff --stat` | `0` | *(empty — 0 modified files)* |
+
+---
+
+## Addendum — Đồng bộ nhánh `development` của `epc-app` (`8a179f5`, PR #156)
+
+- **Lệnh kiểm chứng**:
+  - `git -C epc-app fetch origin` → `origin/development` ở commit **`8a179f5`** (so với `main` `575e962`, gồm 10 commit với PR `#156` `RFID-845/feature/improve_scan_epc` và PR `#155`).
+  - `git -C epc-app checkout -B development origin/development` → `git status -sb`: `## development...origin/development` (`?? .codegraph/`, 0 file sửa đổi).
+- **Kiểm kê Test trên `epc-app` (`8a179f5`)**:
+  - **Android Kotlin Unit Tests (`9` file)**: `LocateLoopTest.kt` + 8 file mới trong PR `#156` (`EmptySessionProbeTest.kt`, `HidServiceHandoffTest.kt`, `ReadThreadWatchTest.kt`, `RfPowerPolicyTest.kt`, `SdkReadThreadTest.kt`, `SdkSoundThreadTest.kt`, `TagBatcherTest.kt`, `TriggerSessionGateTest.kt`).
+  - **Flutter Dart Unit Tests (`4` file mới trong PR `#156`)**: `test/core/rfid/rfid_channel_test.dart`, `test/core/rfid/rfid_connection_controller_test.dart`, `test/core/rfid/scan_recovery_test.dart`, `test/presentation/viewmodels/epc_list_new_viewmodel_expected_tab_test.dart`.
+- **Xác minh grep RF SDK calls trên `8a179f5`**:
+  - `SetRegion`: **0** lời gọi trong `android/app/src/main/`.
+  - `SetDRM`: **0** lời gọi trong `android/app/src/main/`.
+  - `ScanTime`: **0** lời gọi trong `android/app/src/main/`.
+  - `SetRfPower`: `RfidManager.kt:1201` (`reader.SetRfPower(power.toByte())`, vẫn `Bit7 = 0`).
+  - `lib/core/rfid/rfid_config.dart`: **0 dòng thay đổi** so với `575e962`.
